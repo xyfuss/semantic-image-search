@@ -125,10 +125,10 @@ def delete_img(
 ):
 
     image = db.scalar(
-        select(Image).where(Image.id == image_id, Image.id == current_user.id)
+        select(Image).where(Image.id == image_id, Image.user_id == current_user.id)
     )
 
-    if image is None or image.id != current_user.id:
+    if image is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Image not found.")
 
     storage_key = image.storage_key
