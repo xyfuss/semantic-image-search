@@ -9,9 +9,9 @@ export function setToken(token: string | null) {
   else localStorage.removeItem("token");
 }
 
-export async function request<T>(path: string, options: RequestInit = {}); Promise<T> {
+export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken();
-  const res = fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -22,7 +22,7 @@ export async function request<T>(path: string, options: RequestInit = {}); Promi
 
   if (!res.ok) {
     const body = await res.json().catch(() => null);
-    throw new Error(typeof body?.detail === string ? body.detail : `Request failed (${res.status})`);
+    throw new Error(typeof body?.detail === "string" ? body.detail : `Request failed (${res.status})`);
   }
 
 
