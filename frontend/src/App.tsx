@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Login from "./Login";
+import Gallery from "./Gallery";
 import { getToken, setToken } from "./api";
 
 export default function App() {
@@ -17,7 +18,7 @@ export default function App() {
   return (
     <div>
       <button onClick={handleLogout}>Log out</button>
-      <h1>Logged in</h1>
+      <Gallery />
     </div>
   );
 }
