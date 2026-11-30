@@ -3,6 +3,10 @@ import type { FormEvent } from "react";
 import { request, setToken } from "./api";
 import type { TokenResponse } from "./types";
 
+interface LoginProps {
+  onLogin: () => void;
+}
+
 export default function Login({ onLogin }: LoginProps) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
