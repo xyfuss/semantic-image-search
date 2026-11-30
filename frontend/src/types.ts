@@ -7,3 +7,10 @@ export interface User {
   id: number;
   username: string;
 }
+
+export interface ImageItem {
+  id: number;
+  status: "pending" | "ready" | "failed";
+  created_at: string;
+  url: string;
+}
