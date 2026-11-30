@@ -14,3 +14,8 @@ export interface ImageItem {
   created_at: string;
   url: string;
 }
+
+export interface SignResponse {
+  storage_key: string;
+  upload_url: string;
+}
