@@ -1,7 +1,23 @@
-function App() {
-  return (
-    <h1> Hello </h1>
-  )
-}
+import { useState } from "react";
+import Login from "./Login";
+import { getToken, setToken } from "./api";
 
-export default App
+export default function App() {
+  const [token, setTokenState] = useState(getToken());
+
+  function handleLogout() {
+    setToken(null);
+    setTokenState(null);
+  }
+
+  if (!token) {
+    return <Login onLogin={() => setTokenState(getToken())} />;
+  }
+
+  return (
+    <div>
+      <button onClick={handleLogout}>Log out</button>
+      <h1>Logged in</h1>
+    </div>
+  );
+}
