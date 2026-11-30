@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ChangeEvent } from "react";
-import { uploadImage } from "./upload";
+import { uploadImage } from "./uploadImage";
 
 interface UploadProps {
   onUploaded: () => void;

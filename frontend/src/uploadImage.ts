@@ -2,7 +2,7 @@ import { request } from "./api";
 import type { ImageItem, SignResponse } from "./types";
 
 
-function putFile(url: string, file: File, onProgress: (percent: number) => void): Promise<Void> {
+function putFile(url: string, file: File, onProgress: (percent: number) => void): Promise<void> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", url);
