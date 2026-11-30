@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { formEvent } from 'react';
+import type { FormEvent } from 'react';
 
 interface SearchBarProps {
   onSearch: (query: string) => void;
@@ -7,7 +7,7 @@ interface SearchBarProps {
   active: boolean;
 }
 
-export default function SearchBar({ onSearch, onClear, active }: SearchbarProps) {
+export default function SearchBar({ onSearch, onClear, active }: SearchBarProps) {
   const [text, setText] = useState("");
 
   function handleSubmit(e: FormEvent) {
@@ -27,7 +27,7 @@ export default function SearchBar({ onSearch, onClear, active }: SearchbarProps)
 
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Describe what you're looking for..."
+        placeholder="Input Query"
         maxLength={100}
       />
       <button type="submit">Search</button>

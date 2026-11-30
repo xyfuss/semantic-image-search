@@ -2,11 +2,13 @@ import { useState } from "react";
 import Login from "./Login";
 import Gallery from "./Gallery";
 import Upload from "./Upload";
+import SearchBar from "./SearchBar";
 import { getToken, setToken } from "./api";
 
 export default function App() {
   const [token, setTokenState] = useState(getToken());
   const [refresh, setRefresh] = useState(0);
+  const [query, setQuery] = useState("");
 
   function handleLogout() {
     setToken(null);
@@ -20,8 +22,19 @@ export default function App() {
   return (
     <div>
       <button onClick={handleLogout}>Log out</button>
-      <Upload onUploaded={() => setRefresh((n) => n + 1)} />
-      <Gallery key={refresh} />
+      <Upload
+        onUploaded={() => {
+          setQuery("");
+          setRefresh((n) => n + 1);
+        }}
+      />
+      <SearchBar
+        key={`search-${refresh}`}
+        onSearch={setQuery}
+        onClear={() => setQuery("")}
+        active={query !== ""}
+      />
+      <Gallery key={`gallery-${refresh}`} query={query} />
     </div>
   );
 }

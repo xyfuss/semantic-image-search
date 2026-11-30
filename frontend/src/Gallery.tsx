@@ -2,27 +2,35 @@ import { useEffect, useState, useCallback } from "react";
 import { request } from "./api";
 import type { ImageItem } from "./types";
 
-export default function Gallery() {
+interface GalleryProps {
+  query?: string;
+}
+
+export default function Gallery({ query }: GalleryProps) {
   const [images, setImages] = useState<ImageItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
+    const path = query
+      ? `/images/search?query=${encodeURIComponent(query)}`
+      : "/images";
     try {
-      setImages(await request<ImageItem[]>("/images"));
+      setImages(await request<ImageItem[]>(path));
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load images.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [query]);
 
   useEffect(() => {
+    setLoading(true);
     load();
   }, [load]);
 
-  const hasPending = images.some((img) => img.status === "pending");
+  const hasPending = !query && images.some((img) => img.status === "pending");
   useEffect(() => {
     if (!hasPending) return;
     const id = setInterval(load, 3000);
@@ -32,7 +40,7 @@ export default function Gallery() {
   
   if (loading) return <p>Loading...</p>;
   if (error) return <p style={{color: "crimson"}}>{error}</p>;
-  if (images.length === 0) return <p>No images yet.</p>;
+  if (images.length === 0) return <p>{query ? `No results for '${query}'.` : "No images yet."}</p>;
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, 200px)", gap: 12 }}>
