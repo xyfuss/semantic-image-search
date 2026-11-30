@@ -19,7 +19,7 @@ export default function Login({ onLogin }: LoginProps) {
           body: JSON.stringify({ username, password })
         });
       }
-      const data = await request("/auth/login", {
+      const data = await request<TokenResponse>("/auth/login", {
         method: "POST",
         body: JSON.stringify({ username, password })
       });
