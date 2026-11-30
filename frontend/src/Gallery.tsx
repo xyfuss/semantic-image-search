@@ -7,12 +7,28 @@ export default function Gallery() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    request<ImageItem[]>("/images")
-    .then(setImages)
-    .catch((err) => setError(err.message))
-    .finally(() => setLoading(false))
+  const load = useCallback(async () => {
+    try {
+      setImages(await request<ImageItem[]>("/images"));
+      setError(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load images.");
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const hasPending = images.some((img) => img.status === "pending");
+  useEffect(() => {
+    if (!hasPending) return;
+    const id = setInterval(load, 3000);
+    return () => clearInterval(id);
+  }, [hasPending, load]);
+
   
   if (loading) return <p>Loading...</p>;
   if (error) return <p style={{color: "crimson"}}>{error}</p>;
