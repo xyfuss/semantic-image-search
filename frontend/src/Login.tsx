@@ -3,6 +3,10 @@ import type { FormEvent } from "react";
 import { request, setToken } from "./api";
 import type { TokenResponse } from "./types";
 
+interface LoginProps {
+  onLogin: () => void;
+}
+
 export default function Login({ onLogin }: LoginProps) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -19,7 +23,7 @@ export default function Login({ onLogin }: LoginProps) {
           body: JSON.stringify({ username, password })
         });
       }
-      const data = await request("/auth/login", {
+      const data = await request<TokenResponse>("/auth/login", {
         method: "POST",
         body: JSON.stringify({ username, password })
       });
