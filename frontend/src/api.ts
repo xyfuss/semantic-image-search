@@ -21,6 +21,10 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
   });
 
   if (!res.ok) {
+    if (res.status === 401 && token) {
+      setToken(null);
+      window.dispatchEvent(new Event("auth-expired"));
+    }
     const body = await res.json().catch(() => null);
     throw new Error(typeof body?.detail === "string" ? body.detail : `Request failed (${res.status})`);
   }

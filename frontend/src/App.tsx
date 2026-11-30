@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Login from "./Login";
 import Gallery from "./Gallery";
 import Upload from "./Upload";
@@ -9,6 +9,14 @@ export default function App() {
   const [token, setTokenState] = useState(getToken());
   const [refresh, setRefresh] = useState(0);
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    function handleExpired() {
+      setTokenState(null);
+    }
+    window.addEventListener("auth-expired", handleExpired);
+    return () => window.removeEventListener("auth-expired", handleExpired);
+  }, []);
 
   function handleLogout() {
     setToken(null);
