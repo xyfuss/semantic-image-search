@@ -20,4 +20,5 @@ dist/
 .vscode/
 .idea/
 
+DEPLOY-AZURE.md
 commands.md
